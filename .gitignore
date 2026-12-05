@@ -1,0 +1,3 @@
+*.exe            # 编译产物
+__pycache__/     # Python 缓存
+*.o
