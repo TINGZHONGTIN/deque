@@ -1,4 +1,5 @@
 #pragma once
+
 #include <cstddef>
 #include <stdexcept>
 
@@ -24,15 +25,21 @@ struct node
     void new_left() { m_left_value = CAP; m_right_value = CAP-1; }
     void new_right() { m_right_value = -1; m_left_value = 0; }
 
-    auto push_left(const V &value) -> V&
+    auto push_left(const V &value, S& m_len) -> V&
     {
-        _m_data[--m_left_value] = value;
-        return _m_data[m_left_value];
+        V& slot = _m_data[m_left_value-1];
+        slot = value;
+        ++m_len;
+        --m_left_value;
+        return slot;
     }
-    auto push_right(const V &value) -> V&
+    auto push_right(const V &value, S& m_len) -> V&
     {
-        _m_data[++m_right_value] = value;
-        return _m_data[m_right_value];
+        V& slot = _m_data[m_right_value+1];
+        slot = value;
+        ++m_len;
+        ++m_right_value;
+        return slot;
     }
 
     auto pop_left() { return _m_data[m_left_value++]; }
@@ -137,14 +144,15 @@ public:
         if (m_k < 4) m_k = 4;
         if (m_k > 1<<8) m_k = 1<<8;
 
-        //_m_first_node->_m_this_left_node = nullptr;
-		//_m_first_node->_m_this_right_node = nullptr;
-		_m_cur_left_node->m_left_value = CAP >> 1;
+        //_m_first_node->_m_this_left_node = nullptr;   freely choose
+        //_m_first_node->_m_this_right_node = nullptr;  freely choose
+        _m_cur_left_node->m_left_value = CAP >> 1;
 		_m_cur_right_node->m_right_value = (CAP>>1) - 1;
 
         push_left_cap();
         push_right_cap();
     }
+
     deque(const V& value)
     {
         _m_cur_left_node =
@@ -209,14 +217,12 @@ public:
     auto push_left(const V &value) -> V&
     {
         push_left_cap();
-        ++m_len;
-        return _m_cur_left_node->push_left(value);
+        return _m_cur_left_node->push_left(value, m_len);
     }
     auto push_right(const V &value) -> V&
     {
         push_right_cap();
-        ++m_len;
-        return _m_cur_right_node->push_right(value);
+        return _m_cur_right_node->push_right(value, m_len);
     }
 
     auto left() -> V&
@@ -227,6 +233,7 @@ public:
                 throw std::out_of_range("deque::left() on empty deque");
 
             _m_cur_left_node = _m_cur_left_node->_m_this_right_node;
+            ++m_left_cap_node;
         }
 
         return _m_cur_left_node->left();
@@ -239,6 +246,7 @@ public:
                 throw std::out_of_range("deque::right() on empty deque!");
 
             _m_cur_right_node = _m_cur_right_node->_m_this_left_node;
+            ++m_right_cap_node;
         }
 
         return _m_cur_right_node->right();
