@@ -5,63 +5,69 @@
 
 using S = std::size_t;
 
-template <typename V, S CAP = 1<<8>
+template <typename V, S CAP = 1 << 8>
 class deque
 {
 private:
-
-struct node
-{
-
-    V* _m_data;
-    S m_left_value;
-    S m_right_value;
-
-    node* _m_this_left_node;
-    node* _m_this_right_node;
-
-    node() { _m_data = new V[CAP]; }
-
-    void new_left() { m_left_value = CAP; m_right_value = CAP-1; }
-    void new_right() { m_right_value = -1; m_left_value = 0; }
-
-    auto push_left(const V &value, S& m_len) -> V&
+    struct node
     {
-        V& slot = _m_data[m_left_value-1];
-        slot = value;
-        ++m_len;
-        --m_left_value;
-        return slot;
-    }
-    auto push_right(const V &value, S& m_len) -> V&
-    {
-        V& slot = _m_data[m_right_value+1];
-        slot = value;
-        ++m_len;
-        ++m_right_value;
-        return slot;
-    }
 
-    auto pop_left() { return _m_data[m_left_value++]; }
-    auto pop_right() { return _m_data[m_right_value--]; }
+        V *_m_data;
+        S m_left_value;
+        S m_right_value;
 
-    auto left() -> V& { return _m_data[m_left_value]; }
-    auto right() -> V& { return _m_data[m_right_value]; }
+        node *_m_this_left_node;
+        node *_m_this_right_node;
 
-    auto left() const noexcept -> const V& { return _m_data[m_left_value]; }
-    auto right() const noexcept -> const V& { return _m_data[m_right_value]; }
+        node() { _m_data = new V[CAP]; }
 
-    auto cap() const noexcept -> S { return CAP - (m_right_value - m_left_value + 1); }
+        void new_left()
+        {
+            m_left_value = CAP;
+            m_right_value = CAP - 1;
+        }
+        void new_right()
+        {
+            m_right_value = -1;
+            m_left_value = 0;
+        }
 
-    ~node() { delete[] _m_data;}
-};
+        auto push_left(const V &value, S &m_len) -> V &
+        {
+            V &slot = _m_data[m_left_value - 1];
+            slot = value;
+            ++m_len;
+            --m_left_value;
+            return slot;
+        }
+        auto push_right(const V &value, S &m_len) -> V &
+        {
+            V &slot = _m_data[m_right_value + 1];
+            slot = value;
+            ++m_len;
+            ++m_right_value;
+            return slot;
+        }
 
+        auto pop_left() { return _m_data[m_left_value++]; }
+        auto pop_right() { return _m_data[m_right_value--]; }
 
-    node* _m_first_node;
-    node* _m_last_node;
+        auto left() -> V& { return _m_data[m_left_value]; }
+        auto right() -> V& { return _m_data[m_right_value]; }
 
-    node* _m_cur_left_node;
-    node* _m_cur_right_node;
+        auto left() const noexcept -> const V & { return _m_data[m_left_value]; }
+        auto right() const noexcept -> const V & { return _m_data[m_right_value]; }
+
+        auto cap() const noexcept -> S { return CAP - (m_right_value - m_left_value + 1); }
+
+        ~node() { delete[] _m_data; }
+    };
+
+    node *_m_first_node;
+    node *_m_last_node;
+
+    node *_m_cur_left_node;
+    node *_m_cur_right_node;
 
     S m_left_cap_node;
     S m_right_cap_node;
@@ -126,39 +132,39 @@ struct node
     }
 
 public:
-
-
     deque()
     {
         _m_cur_left_node =
-        _m_cur_right_node =
-        _m_first_node =
-        _m_last_node = new node;
+            _m_cur_right_node =
+                _m_first_node =
+                    _m_last_node = new node;
 
         m_left_cap_node = 0;
         m_right_cap_node = 0;
 
         m_len = 0;
 
-        m_k = 1024 / (CAP*sizeof(V));
-        if (m_k < 4) m_k = 4;
-        if (m_k > 1<<8) m_k = 1<<8;
+        m_k = 1024 / (CAP * sizeof(V));
+        if (m_k < 4)
+            m_k = 4;
+        if (m_k > 1 << 8)
+            m_k = 1 << 8;
 
         //_m_first_node->_m_this_left_node = nullptr;   freely choose
         //_m_first_node->_m_this_right_node = nullptr;  freely choose
         _m_cur_left_node->m_left_value = CAP >> 1;
-		_m_cur_right_node->m_right_value = (CAP>>1) - 1;
+        _m_cur_right_node->m_right_value = (CAP >> 1) - 1;
 
         push_left_cap();
         push_right_cap();
     }
 
-    deque(const V& value)
+    deque(const V &value)
     {
         _m_cur_left_node =
-        _m_cur_right_node =
-        _m_first_node =
-        _m_last_node = new node;
+            _m_cur_right_node =
+                _m_first_node =
+                    _m_last_node = new node;
 
         m_left_cap_node = 0;
         m_right_cap_node = 0;
@@ -179,7 +185,7 @@ public:
         push_left_cap();
         push_right_cap();
 
-        _m_cur_left_node->_m_data[CAP>>1] = value;
+        _m_cur_left_node->_m_data[CAP >> 1] = value;
     }
 
     auto pop_left()
@@ -214,18 +220,18 @@ public:
         return _m_cur_right_node->pop_right();
     }
 
-    auto push_left(const V &value) -> V&
+    auto push_left(const V &value) -> V &
     {
         push_left_cap();
         return _m_cur_left_node->push_left(value, m_len);
     }
-    auto push_right(const V &value) -> V&
+    auto push_right(const V &value) -> V &
     {
         push_right_cap();
         return _m_cur_right_node->push_right(value, m_len);
     }
 
-    auto left() -> V&
+    auto left() -> V &
     {
         if (_m_cur_left_node->cap() == CAP)
         {
@@ -238,7 +244,7 @@ public:
 
         return _m_cur_left_node->left();
     }
-    auto right() -> V&
+    auto right() -> V &
     {
         if (_m_cur_right_node->cap() == CAP)
         {
@@ -252,7 +258,7 @@ public:
         return _m_cur_right_node->right();
     }
 
-    auto left() const -> const V&
+    auto left() const -> const V &
     {
         const node *_cur = _m_cur_left_node;
 
@@ -266,7 +272,7 @@ public:
 
         return _cur->left();
     }
-    auto right() const -> const V&
+    auto right() const -> const V &
     {
         const node *_cur = _m_cur_right_node;
 
@@ -292,7 +298,8 @@ public:
             auto next = i->_m_this_left_node;
             delete i;
 
-            if (i == _m_first_node) break;
+            if (i == _m_first_node)
+                break;
 
             i = next;
         }

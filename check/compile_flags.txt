@@ -1,0 +1,11 @@
+-std=c++17
+-I
+D:/myTool/mingw64/include/c++/16.2.0
+-I
+D:/myTool/mingw64/include/c++/16.2.0/x86_64-w64-mingw32
+-I
+D:/myTool/mingw64/include/c++/16.2.0/backward
+-I
+D:/myTool/mingw64/lib/gcc/x86_64-w64-mingw32/16.2.0/include
+-I
+D:/myTool/mingw64/x86_64-w64-mingw32/include

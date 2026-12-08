@@ -6,7 +6,7 @@
 #include <stdexcept>
 
 #define private public
-#include "double-ended queue.hpp"
+#include "deque.hpp"
 #undef private
 
 namespace

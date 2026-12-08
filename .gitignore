@@ -1,3 +1,8 @@
-*.exe            # 编译产物
-__pycache__/     # Python 缓存
+# 编译产物 / build outputs
+*.exe
 *.o
+__pycache__/
+
+# my test sandboxes
+_vtmp/
+_asan/

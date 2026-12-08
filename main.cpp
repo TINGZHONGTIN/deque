@@ -1,15 +1,23 @@
 #include "double-ended queue.hpp"
 #include <iostream>
-using std::cout;
-int main ()
+
+int main()
 {
-    deque<int> a;
+    // std::ios::sync_with_stdio(false);
+    // std::cin.tie(nullptr);
+    // std::cout.tie(nullptr);
+    // deque<unsigned int,1> a;
+    // for (__uint128_t i = 1; i < (__int128_t(1) << 20); ++i)
+    //     a.push_right(i);
+    // while (!a.empty())
+    // {
+    //     std::cout << a.pop_left() << '\n';
+    // }
 
-    a.push_left(1);
-    for (int i = 0; i < 10; ++i)
-        a.push_left(2);
-    for (int i = 0; i < 10; ++i)
-        a.push_right(3);
+    std::size_t a = -2;
+    std::size_t m_len = 5;
+    std::cout << (a & m_len) << '\n';
 
-        cout << a.pop_right();
+    //int *p = new int[10];
+    //std::cout << *((p + 100)%10);
 }
